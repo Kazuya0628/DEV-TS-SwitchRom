@@ -1,0 +1,394 @@
+# ==============================================================================
+# .gitignore - 組織標準 AI協調型開発テンプレート（1.2系準拠）
+# ==============================================================================
+# 本設定は、機密情報の漏洩防止、依存ライブラリ実体の除外、
+# およびビルド生成物・一時ファイルの混入を防ぐための第一防壁です。
+
+# ------------------------------------------------------------------------------
+# 1. 機密情報・認証情報・環境変数（絶対プッシュ禁止）
+# ------------------------------------------------------------------------------
+# 環境変数・接続設定
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.local
+*.local.json
+*.local.yaml
+*.local.yml
+secrets.json
+secret.json
+secrets.*
+secret.*
+local.settings.json
+appsettings.local.json
+appsettings.Development.json
+
+# パッケージマネージャー・レジストリ認証情報
+.npmrc.local
+.npmrc.user
+.pypirc
+nuget.config
+.gem/credentials
+.cargo/credentials
+.cargo/credentials.toml
+.docker/config.json
+.git-credentials
+.gitconfig.local
+
+# クラウド・デプロイ・外部サービス認証情報
+.aws/
+credentials.csv
+aws-credentials.json
+.azure/
+azureProfile.json
+publishsettings
+*.publishsettings
+.gcloud/
+service-account*.json
+gcp-key*.json
+credentials.json
+client_secret*.json
+application_default_credentials.json
+.kube/
+kubeconfig
+*.kubeconfig
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.vault-token
+docker-compose.override.yml
+.vercel/
+.netlify/
+.firebase/
+firebase-debug.log
+*.runtimeconfig.json
+.supabase/
+.serverless/
+.wrangler/
+.sentryclirc
+
+# 通信テスト・APIクライアント秘密設定
+*.postman_environment.json
+insomnia.*.json
+.insomnia/
+rest-client.private.env.json
+
+# 秘密鍵・証明書・キーストア・認証キー
+*.pem
+*.key
+*.pkcs12
+*.p12
+*.pfx
+*.asc
+*.cer
+*.crt
+*.der
+*.keystore
+*.jks
+*.secret
+*.gpg
+*.pgp
+secring.gpg
+pubring.gpg
+*.age
+*.kdbx
+*.ovpn
+*.mobileprovision
+*.provisionprofile
+*.p8
+google-services.json
+GoogleService-Info.plist
+
+# SSH鍵
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ecdsa
+id_dsa
+known_hosts
+authorized_keys
+
+# 構成管理・Ansible秘密情報
+*.retry
+vault-password*
+.vault_pass*
+
+# データベース実体・ダンプ・バックアップ
+*.sql
+*.dump
+*.dmp
+*.rdb
+*.bak
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.s3db
+*.sl3
+*.mdb
+*.accdb
+*.ldf
+*.mdf
+*.ndf
+*.ibd
+ibdata*
+mongod.lock
+*.parquet
+*.feather
+*.avro
+
+# 個人情報・オフィス一時ファイル
+~$*.docx
+~$*.xlsx
+~$*.pptx
+~$*.vsdx
+~$*.doc
+~$*.xls
+~$*.ppt
+
+# ------------------------------------------------------------------------------
+# 2. AIツール・エージェント設定・ローカル対話履歴
+# ------------------------------------------------------------------------------
+.antigravity/
+.gemini/
+.claude/
+.cursor/
+.cursorrules.local
+.copilot/
+.cline/
+.roo/
+.roo-code/
+.openai/
+openai-key*
+.continue/
+.aider*
+.cody/
+.tabnine/
+*.chat
+*.conversation
+*.prompt
+
+# ------------------------------------------------------------------------------
+# 3. 依存パッケージ・仮想環境
+# ------------------------------------------------------------------------------
+# マニフェストおよびロックファイルは必ずコミットすること
+node_modules/
+.pnp
+.pnp.js
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+
+# Python 仮想環境・キャッシュ
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+.ipynb_checkpoints/
+.tox/
+.nox/
+
+# ------------------------------------------------------------------------------
+# 4. ビルド生成物・パッケージ・中間ファイル
+# ------------------------------------------------------------------------------
+dist/
+build/
+lib/
+out/
+temp/
+package/
+*.tsbuildinfo
+.next/
+.nuxt/
+.vuepress/dist/
+.docusaurus/
+.turbo/
+.parcel-cache/
+.svelte-kit/
+.astro/
+storybook-static/
+
+# SPFx パッケージ出力
+*.sppkg
+*.spkg
+sharepoint/solution/
+config/deploy-azure-storage.json
+teams/*.zip
+*.msapp
+
+# .NET / C#
+bin/
+obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+project.lock.json
+packages/
+
+# Java / Kotlin / Gradle / Android
+*.class
+*.jar
+*.war
+*.ear
+*.aar
+.gradle/
+captures/
+.externalNativeBuild/
+
+# Go / Rust / C / C++
+/target/
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.exe
+CMakeCache.txt
+CMakeFiles/
+
+# テストカバレッジ・レポート・検査結果
+coverage/
+.nyc_output/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+TestResults.xml
+coverage.xml
+
+# ------------------------------------------------------------------------------
+# 5. ログファイル・実行時キャッシュ・クラッシュダンプ
+# ------------------------------------------------------------------------------
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+crash.dump
+crash.log
+core.*
+
+# ------------------------------------------------------------------------------
+# 6. 基本ソフト固有ファイル・エディタ一時ファイル
+# ------------------------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+
+# Visual Studio Code（共有設定・推奨拡張機能定義以外を除外）
+.vscode/*
+!.vscode/settings.json
+!.vscode/mcp.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# Visual Studio
+.vs/
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Xcode
+xcuserdata/
+*.xcscmblueprint
+*.xcuserstate
+
+# Vim / Emacs / Sublime Text
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------------------
+# 7. 一時ファイル・個人作業メモ
+# ------------------------------------------------------------------------------
+*.tmp
+*.temp
+*.bak
+scratch/
+memo.txt
+notes.txt
+todo.txt
+tmp/
+
+# ------------------------------------------------------------------------------
+# 8. 入出力・エクスポート・バックアップ（実データ混入防止）
+# ------------------------------------------------------------------------------
+backup/
+input/
+output/
+export/
+
+# --- governance (ADM-PS-OrgManagement-strict sync) ---
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pfx
+*.p12
+*.pem
+*.key
+issue-body.md
+pr-body.md
+backup/
+input/
+output/
+export/
